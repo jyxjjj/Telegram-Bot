@@ -24,9 +24,9 @@
         "ext-sockets": "*",
         "ext-zlib": "*",
         "desmg/php-common": "^3.0.1",
-        "guzzlehttp/guzzle": "^7.10.0",
-        "laravel/framework": "^12.54.1",
-        "laravel/horizon": "^5.45.3",
+        "guzzlehttp/guzzle": "^7.16.1",
+        "laravel/framework": "^12.71.0",
+        "laravel/horizon": "^5.50.1",
         "longman/telegram-bot": "^0.83.1",
         "nunomaduro/collision": "^8.9.1"
     },
