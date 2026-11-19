@@ -39,8 +39,8 @@ class Config
             'private' => 0644,
         ],
         'dir' => [
-            'public' => 02775,
-            'private' => 02775,
+            'public' => 0755,
+            'private' => 0755,
         ],
     ];
 
