@@ -72,13 +72,13 @@ A PHP Laravel Telegram Bot
 
 [![DigitalOcean](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg)](https://m.do.co/c/23e8653b361a)
 
-[![Fedora](https://img.shields.io/badge/Fedora-42-0D47A1.svg?style=flat-square)](https://getfedora.org/)
+[![Fedora](https://img.shields.io/badge/Fedora-45-0D47A1.svg?style=flat-square)](https://getfedora.org/)
 
 [![PHP](https://img.shields.io/badge/PHP-^8.4-7E57C2.svg?style=flat-square)](https://www.php.net/downloads.php)
 
-[![Mariadb](https://img.shields.io/badge/MariaDB-^11.8-8B5E3C.svg?style=flat-square)](https://mariadb.org/download/)
+[![Mariadb](https://img.shields.io/badge/MariaDB-^12.3-8B5E3C.svg?style=flat-square)](https://mariadb.org/download/)
 
-[![Redis](https://img.shields.io/badge/Redis-^8.0-E53935.svg?style=flat-square)](https://redis.io/download)
+[![Redis](https://img.shields.io/badge/Redis-^8.10-E53935.svg?style=flat-square)](https://redis.io/download)
 
 # Install
 
@@ -91,7 +91,7 @@ You can do anything you want.
 
 ## Pre-install
 
-* All this repo commands are tested on Fedora 42
+* All this repo commands are tested on Fedora 45
 
 Make a file tree like this:
 
