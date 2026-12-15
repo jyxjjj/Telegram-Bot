@@ -45,6 +45,12 @@ class ChatCommand extends BaseCommand
         $key = "AI_Chat_Message_{$data['chat_id']}_$updateId";
         $data['text'] = '正在思考';
         SendMessageWithKeyJob::dispatch($data, $key)->onQueue('model-messages');
-        RequestModelJob::dispatch($data, $prompt, $key, Hash::sha256((string) $message->getFrom()->getId()));
+        RequestModelJob::dispatch(
+            $data,
+            $prompt,
+            $key,
+            Hash::sha256((string) $message->getFrom()->getId()),
+            'chat',
+        );
     }
 }
