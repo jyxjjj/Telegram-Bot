@@ -43,9 +43,10 @@ class RequestModelJob extends BaseQueue
                     'tools' => $this->instructionId === 'ask' ? [
                         ['type' => 'web_search'],
                     ] : [],
+                    'tool_choice' => $this->instructionId === 'ask' ? 'required' : 'none',
                     'user' => $this->user,
                     'max_output_tokens' => 256,
-                    'reasoning' => ['effort' => 'none'],
+                    'reasoning' => ['effort' => $this->instructionId === 'ask' ? 'low' : 'none'],
                     'stream' => false,
                 ]);
         } catch (Throwable) {
