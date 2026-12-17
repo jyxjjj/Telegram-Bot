@@ -97,8 +97,18 @@ class RequestModelJob extends BaseQueue
             $cacheHitTokens = $result['usage']['input_tokens_details']['cached_tokens'] ?? $result['usage']['prompt_cache_hit_tokens'] ?? '-';
             $cacheMissTokens = $result['usage']['prompt_cache_miss_tokens'] ?? ($inputTokens !== '-' && $cacheHitTokens !== '-' ? $inputTokens - $cacheHitTokens : '-');
             $duration = number_format($start->diffInSeconds($end), 2);
-            $text .= "\n\nToken 用量：输入 $inputTokens / 输出 $outputTokens / 合计 $totalTokens";
+            $text .= "\n\nToken 用量：输入 $inputTokens";
+            if ($this->instructionId === 'ask') {
+                $reasoningTokens = $result['usage']['output_tokens_details']['reasoning_tokens'] ?? '-';
+                $text .= " / 推理 $reasoningTokens";
+            }
+            $text .= " / 输出 $outputTokens / 合计 $totalTokens";
             $text .= "\nToken 缓存：命中 $cacheHitTokens / 未命中 $cacheMissTokens";
+            if ($this->instructionId === 'ask') {
+                $searchCount = $result['usage']['server_tool_use']['tool_search'] ?? 0;
+                $fetchCount = $result['usage']['server_tool_use']['tool_fetch'] ?? 0;
+                $text .= "\n网页工具：搜索 $searchCount 次 / 抓取 $fetchCount 次";
+            }
             $text .= "\n请求耗时：$duration 秒";
             if ($useHistory) {
                 $rounds = count($history);
