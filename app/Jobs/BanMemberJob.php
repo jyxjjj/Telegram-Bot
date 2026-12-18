@@ -63,8 +63,7 @@ class BanMemberJob extends BaseQueue
             'text' => '',
         ];
         if ($response->isOk()) {
-            $sender['text'] .= "<b>User banned.</b>\n";
-            $sender['text'] .= "<b>User ID</b>: <a href='tg://user?id={$this->data['user_id']}'>{$this->data['user_id']}</a>\n";
+            $sender['text'] .= "<a href='tg://user?id={$this->data['user_id']}'>{$this->data['user_id']}</a> <b>has been banned.</b>";
         } else {
             $sender['text'] .= "<b>Error banning user.</b>\n";
             $sender['text'] .= "<b>Error Code</b>: <code>{$response->getErrorCode()}</code>\n";
